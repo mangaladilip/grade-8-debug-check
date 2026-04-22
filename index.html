@@ -51,14 +51,14 @@
             padding: 40px; 
             border-radius: 12px; 
             box-shadow: 0 8px 32px rgba(0,0,0,0.1); 
-            border-left: 10px solid #724b9e; 
+            border-left: 10px solid #77a766; 
             position: relative; 
             z-index: 10; 
         }
 
-        h1 { color: #724b9e; font-size: 24px; margin-bottom: 10px; }
+        h1 { color: #77a766; font-size: 24px; margin-bottom: 10px; }
         .progress-bar { height: 8px; background: #eee; border-radius: 4px; margin-bottom: 30px; }
-        #progress { height: 100%; background: #724b9e; width: 0%; transition: 0.4s; }
+        #progress { height: 100%; background: #77a766; width: 0%; transition: 0.4s; }
         
         /* Fixed visibility for code block */
         .code-block { 
@@ -76,8 +76,8 @@
         }
 
         .options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-        button { padding: 14px; border: 1px solid #724b9e; background: transparent; color: #724b9e; border-radius: 6px; cursor: pointer; text-align: left; font-size: 15px; transition: all 0.2s; outline: none; }
-        button:hover:not(:disabled) { background: #724b9e; color: white; }
+        button { padding: 14px; border: 1px solid #77a766; background: transparent; color: #77a766; border-radius: 6px; cursor: pointer; text-align: left; font-size: 15px; transition: all 0.2s; outline: none; }
+        button:hover:not(:disabled) { background: #77a766; color: white; }
         button:disabled { border-color: #ccc; color: #ccc; cursor: not-allowed; }
         
         #feedback-area { margin-top: 25px; padding: 20px; border-radius: 6px; display: none; line-height: 1.5; font-weight: 500; }
@@ -106,14 +106,14 @@
     <div id="result-section" class="hidden" style="text-align: center;">
         <h2>Evaluation complete</h2>
         <p>You have demonstrated a strong understanding of computational thinking and algorithm refinement.</p>
-        <button onclick="location.reload()" style="text-align: center; display: inline-block; background: #724b9e; color: white; border: none; padding: 15px 30px; cursor: pointer; border-radius: 6px;">Restart activity</button>
+        <button onclick="location.reload()" style="text-align: center; display: inline-block; background: #77a766; color: white; border: none; padding: 15px 30px; cursor: pointer; border-radius: 6px;">Restart activity</button>
     </div>
 </div>
 
 <script>
     // generate background bubbles
     const bubbleBg = document.getElementById('bubble-bg');
-    const bubbleColors = ['#724b9e', '#a38bc4', '#d1c4e9'];
+    const bubbleColors = ['#77a766', '#a38bc4', '#d1c4e9'];
     for (let i = 0; i < 15; i++) {
         const bubble = document.createElement('div');
         bubble.className = 'bubble';
