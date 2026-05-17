@@ -16,8 +16,7 @@
             margin: 0;
             overflow: hidden; 
         }
-
-        /* floating bubble background */
+ 
         .bubble-container {
             position: fixed;
             top: 0;
@@ -27,7 +26,7 @@
             z-index: -1;
             background: linear-gradient(180deg, #f9f9fa 0%, #e8e8f0 100%);
         }
-
+ 
         .bubble {
             position: absolute;
             border-radius: 50%;
@@ -35,15 +34,14 @@
             bottom: -100px;
             animation: rise 15s infinite ease-in;
         }
-
+ 
         @keyframes rise {
             0% { transform: translateY(0) scale(1); opacity: 0; }
             10% { opacity: 0.2; }
             90% { opacity: 0.2; }
             100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
         }
-
-        /* main container */
+ 
         .container { 
             background: white; 
             max-width: 650px; 
@@ -55,12 +53,11 @@
             position: relative; 
             z-index: 10; 
         }
-
+ 
         h1 { color: #77a766; font-size: 24px; margin-bottom: 10px; }
         .progress-bar { height: 8px; background: #eee; border-radius: 4px; margin-bottom: 30px; }
         #progress { height: 100%; background: #77a766; width: 0%; transition: 0.4s; }
         
-        /* Fixed visibility for code block */
         .code-block { 
             background: #232323; 
             color: #ffffff !important; 
@@ -74,7 +71,7 @@
             display: block;
             min-height: 50px;
         }
-
+ 
         .options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
         button { padding: 14px; border: 1px solid #77a766; background: transparent; color: #77a766; border-radius: 6px; cursor: pointer; text-align: left; font-size: 15px; transition: all 0.2s; outline: none; }
         button:hover:not(:disabled) { background: #77a766; color: white; }
@@ -88,10 +85,10 @@
     </style>
 </head>
 <body>
-
+ 
 <div class="bubble-container" id="bubble-bg"></div>
 <canvas id="confetti-canvas"></canvas>
-
+ 
 <div class="container">
     <h1>Algorithm clinic</h1>
     <div class="progress-bar"><div id="progress"></div></div>
@@ -102,16 +99,15 @@
         <div class="options-grid" id="options-buttons"></div>
         <div id="feedback-area"></div>
     </div>
-
+ 
     <div id="result-section" class="hidden" style="text-align: center;">
         <h2>Evaluation complete</h2>
         <p>You have demonstrated a strong understanding of computational thinking and algorithm refinement.</p>
         <button onclick="location.reload()" style="text-align: center; display: inline-block; background: #77a766; color: white; border: none; padding: 15px 30px; cursor: pointer; border-radius: 6px;">Restart activity</button>
     </div>
 </div>
-
+ 
 <script>
-    // generate background bubbles
     const bubbleBg = document.getElementById('bubble-bg');
     const bubbleColors = ['#77a766', '#a38bc4', '#d1c4e9'];
     for (let i = 0; i < 15; i++) {
@@ -126,7 +122,7 @@
         bubble.style.animationDuration = Math.random() * 10 + 10 + 's';
         bubbleBg.appendChild(bubble);
     }
-
+ 
     const quizData = [
         {
             question: "Identify the error type in this algorithm for checking passing marks:",
@@ -155,18 +151,11 @@
             options: ["Input component", "Process component", "Decision component", "Sequence of steps"],
             answer: "Sequence of steps",
             info: "Brilliant. An algorithm must follow a correct sequence; you cannot output a result before the input."
-        },
-        {
-            question: "Which of these lines would properly validate that a score is not a negative number?",
-            code: "INPUT score\n[insert validation here]\nOUTPUT score",
-            options: ["IF score >= 0", "IF score <= 100", "IF score MOD 2 = 0", "IF score > 100"],
-            answer: "IF score >= 0",
-            info: "Correct. A range check ensures that the input is within acceptable limits."
         }
     ];
-
+ 
     let currentIdx = 0;
-
+ 
     function shuffle(array) {
         for (let i = array.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -174,7 +163,7 @@
         }
         return array;
     }
-
+ 
     function loadQuestion() {
         const q = quizData[currentIdx];
         document.getElementById("question-text").innerText = q.question;
@@ -192,10 +181,10 @@
             btn.onclick = () => handleChoice(opt, btn);
             btnContainer.appendChild(btn);
         });
-
+ 
         document.getElementById("progress").style.width = (currentIdx / quizData.length * 100) + "%";
     }
-
+ 
     function handleChoice(selected, btn) {
         const q = quizData[currentIdx];
         const fb = document.getElementById("feedback-area");
@@ -214,7 +203,7 @@
             btn.style.color = "#702424";
         }
     }
-
+ 
     function advance() {
         currentIdx++;
         if(currentIdx < quizData.length) {
@@ -226,7 +215,7 @@
             initConfetti();
         }
     }
-
+ 
     function initConfetti() {
         const canvas = document.getElementById('confetti-canvas');
         const ctx = canvas.getContext('2d');
@@ -255,10 +244,9 @@
         }
         render();
     }
-
-    // Call loadQuestion when the window finishes loading
+ 
     window.onload = loadQuestion;
 </script>
-
+ 
 </body>
 </html>
